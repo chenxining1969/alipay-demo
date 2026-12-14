@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>月老夕阳 · 会员开通</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--green:#1f6b56;--gold:#b8860b;--bg:#fbf8f4;--line:#e8e2d8;--ink:#242a26;--muted:#7d847e}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px 40px}
+header{background:linear-gradient(160deg,#1f6b56,#2a8a6d);color:#fff;padding:26px 18px 30px;text-align:center}
+header h1{font-size:26px;letter-spacing:2px;font-weight:700}
+header p{font-size:13px;opacity:.9;margin-top:8px}
+.brandline{max-width:720px;margin:0 auto;text-align:left;font-size:12px;opacity:.75;margin-bottom:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 18px;margin-top:16px}
+.card h2{font-size:17px;margin-bottom:6px}
+.card h2 small{font-size:12px;color:var(--muted);font-weight:400;margin-left:6px}
+.desc{font-size:13.5px;color:#54605a;line-height:1.85}
+.benefits{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.benefit{border:1px solid var(--line);border-radius:12px;padding:12px 12px;background:#fdfdfb}
+.benefit b{display:block;font-size:14px;color:var(--green);margin-bottom:4px}
+.benefit span{font-size:12px;color:var(--muted);line-height:1.6;display:block}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.plan{border:1.5px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center;cursor:pointer;background:#fff;position:relative}
+.plan.on{border-color:var(--green);background:#f3f8f5}
+.plan i{font-style:normal;font-size:12px;color:var(--muted);display:block}
+.plan b{display:block;font-size:22px;color:var(--ink);margin:6px 0 2px}
+.plan b em{font-size:13px;font-style:normal;color:var(--muted)}
+.plan u{display:block;text-decoration:none;font-size:11.5px;color:var(--gold)}
+.plan .tag{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;font-size:11px;padding:2px 8px;border-radius:20px;white-space:nowrap}
+table.pt{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+table.pt th,table.pt td{border-bottom:1px solid #f1eee6;padding:9px 6px;text-align:center}
+table.pt th{color:var(--muted);font-weight:600;font-size:12px;background:#fbfaf6}
+table.pt td:first-child,table.pt th:first-child{text-align:left}
+.yes{color:var(--green);font-weight:700}
+.no{color:#c8cdc8}
+.order{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px}
+.order .row{display:flex;justify-content:space-between;font-size:14px;padding:8px 0;border-bottom:1px dashed #f0ece4}
+.order .row:last-of-type{border-bottom:none}
+.order .total{font-size:15px}
+.order .total b{font-size:24px;color:#c0392b}
+.pay{margin-top:14px}
+.pay .opt{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer;font-size:14px}
+.pay .opt.on{border-color:#1677ff;background:#f5f9ff}
+.dot{width:16px;height:16px;border-radius:50%;border:1.5px solid #cfd6cf;flex:0 0 auto}
+.pay .opt.on .dot{border-color:#1677ff;background:#1677ff}
+.pay .opt .nm{font-weight:600}
+.pay .opt .tip{font-size:11.5px;color:var(--muted);margin-left:auto}
+button.go{width:100%;margin-top:8px;border:none;border-radius:14px;padding:15px;font-size:17px;font-weight:700;color:#fff;background:linear-gradient(135deg,#1677ff,#0d5fd6);cursor:pointer}
+button.go:active{opacity:.9}
+.foot{margin-top:22px;font-size:12px;color:var(--muted);line-height:1.9;text-align:center}
+.foot a{color:#5a7a6e;text-decoration:none}
+.note{background:#fff8e8;border:1px solid #f0e0bd;color:#8a6420;border-radius:12px;padding:12px 14px;font-size:12.5px;margin-top:16px;line-height:1.8}
+.tabs{display:flex;gap:8px;margin:16px 0 0}
+.tab{flex:1;text-align:center;padding:10px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:13px;color:#54605a;cursor:pointer}
+.tab.on{background:var(--green);color:#fff;border-color:var(--green)}
+section{display:none}
+section.on{display:block}
+@media(max-width:520px){
+  .plans{grid-template-columns:1fr;gap:8px}
+  .benefits{grid-template-columns:1fr}
+  header h1{font-size:23px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brandline">月老夕阳 · 恋网 lovecn.net</div>
+  <h1>月老夕阳婚恋服务</h1>
+  <p>实名审核 · 红娘一对一 · 会员制婚恋服务</p>
+</header>
+
+<div class="wrap">
+
+  <div class="tabs">
+    <div class="tab on" data-t="home">首页</div>
+    <div class="tab" data-t="vip">会员权益</div>
+    <div class="tab" data-t="pay">支付</div>
+  </div>
+
+  <section id="home" class="on">
+    <div class="card">
+      <h2>我们做什么<small>以婚姻介绍为主</small></h2>
+      <div class="desc">面向 40—65 岁单身朋友，提供实名审核、红娘牵线、语音相亲房和资料整理。所有会员资料经人工审核后进入推荐池，不做虚假资料，不承诺成功率。</div>
+      <div class="benefits">
+        <div class="benefit"><b>红娘一对一</b><span>专属红娘跟进，按你的条件筛人、约见面</span></div>
+        <div class="benefit"><b>实名+人脸审核</b><span>身份证、人脸、手机号三重核验，资料不掺假</span></div>
+        <div class="benefit"><b>语音相亲房</b><span>8 麦位实时语音，先聊再见面，不尴尬</span></div>
+        <div class="benefit"><b>资料卡制作</b><span>一张 A4 资料卡，可打印可转发</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>会员价格<small>可随时取消，到期不自动续费</small></h2>
+      <div class="plans" id="plans1">
+        <div class="plan" data-p="month"><i>月卡</i><b>29.9<em>元</em></b><u>30 天</u></div>
+        <div class="plan on" data-p="year"><span class="tag">最划算</span><i>年卡</i><b>199<em>元</em></b><u>365 天</u></div>
+        <div class="plan" data-p="season"><i>季卡</i><b>79.9<em>元</em></b><u>90 天</u></div>
+      </div>
+      <div class="desc" style="margin-top:14px">会员期内可不限次查看推荐资料、参加语音相亲房、申请红娘牵线；非会员可查看公开资料，但不能发起牵线。</div>
+      <button class="go" id="toVip">查看会员权益</button>
+    </div>
+  </section>
+
+  <section id="vip">
+    <div class="card">
+      <h2>三档会员权益对比</h2>
+      <table class="pt">
+        <thead><tr><th>权益</th><th>月卡 29.9</th><th>季卡 79.9</th><th>年卡 199</th></tr></thead>
+        <tbody>
+          <tr><td>查看推荐资料</td><td class="yes">不限次</td><td class="yes">不限次</td><td class="yes">不限次</td></tr>
+          <tr><td>申请红娘牵线</td><td class="yes">3 次/月</td><td class="yes">12 次</td><td class="yes">不限次</td></tr>
+          <tr><td>语音相亲房</td><td class="yes">可参加</td><td class="yes">可参加</td><td class="yes">优先排麦</td></tr>
+          <tr><td>A4 资料卡制作</td><td class="no">—</td><td class="yes">1 张</td><td class="yes">3 张</td></tr>
+          <tr><td>线下活动优先</td><td class="no">—</td><td class="no">—</td><td class="yes">优先报名</td></tr>
+          <tr><td>专属红娘</td><td class="no">—</td><td class="yes">轮值</td><td class="yes">固定一对一</td></tr>
+        </tbody>
+      </table>
+      <div class="note">会员服务为婚介信息与撮合服务，不保证介绍成功、不承诺结婚。资料审核不通过的全额退款。</div>
+      <button class="go" id="toPay">去支付</button>
+    </div>
+  </section>
+
+  <section id="pay">
+    <div class="order">
+      <h2 style="font-size:16px;margin-bottom:10px">订单确认</h2>
+      <div class="row"><span>商品</span><span id="oName">月老夕阳会员 · 年卡</span></div>
+      <div class="row"><span>服务期</span><span id="oDays">365 天</span></div>
+      <div class="row"><span>数量</span><span>1</span></div>
+      <div class="row total"><span>应付金额</span><b id="oAmt">199.00</b></div>
+      <div class="pay">
+        <div class="opt on"><span class="dot"></span><span class="nm">支付宝</span><span class="tip">推荐</span></div>
+        <div class="opt"><span class="dot"></span><span class="nm">微信支付</span><span class="tip">即将开通</span></div>
+      </div>
+      <button class="go" id="payBtn">确认支付 199.00 元</button>
+      <div class="note">点击支付将唤起支付宝收银台完成付款；付款成功后会员立即生效，可在「我的」里查看有效期。</div>
+    </div>
+    <div class="foot">
+      运营主体：海口美兰区萱灵信息咨询服务部（个体工商户）<br>
+      客服微信：n13007332506　｜　客服时间 9:00—21:00<br>
+      <a href="#">用户协议</a> · <a href="#">隐私政策</a> · <a href="#">退款规则</a>
+    </div>
+  </section>
+
+  <div class="foot" style="margin-top:18px">© 2026 月老夕阳 · 恋网 lovecn.net</div>
+</div>
+
+<script>
+const PLANS={month:{n:'月卡',d:30,p:29.9},season:{n:'季卡',d:90,p:79.9},year:{n:'年卡',d:365,p:199}};
+let cur='year';
+function paint(){
+  document.querySelectorAll('.plan').forEach(e=>e.classList.toggle('on',e.dataset.p===cur));
+  const q=PLANS[cur];
+  document.getElementById('oName').textContent='月老夕阳会员 · '+q.n;
+  document.getElementById('oDays').textContent=q.d+' 天';
+  document.getElementById('oAmt').textContent=q.p.toFixed(2);
+  document.getElementById('payBtn').textContent='确认支付 '+q.p.toFixed(2)+' 元';
+}
+document.querySelectorAll('.plan').forEach(e=>e.addEventListener('click',()=>{cur=e.dataset.p;paint();}));
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));
+  t.classList.add('on');
+  document.getElementById(t.dataset.t).classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+document.getElementById('toVip').addEventListener('click',()=>document.querySelector('.tab[data-t="vip"]').click());
+document.getElementById('toPay').addEventListener('click',()=>document.querySelector('.tab[data-t="pay"]').click());
+document.getElementById('payBtn').addEventListener('click',()=>{
+  alert('演示页面：支付通道正在接入支付宝，正式版点击后会直接唤起收银台。\n当前选择：'+PLANS[cur].n+' '+PLANS[cur].p+' 元');
+});
+paint();
+</script>
+</body>
+</html>
